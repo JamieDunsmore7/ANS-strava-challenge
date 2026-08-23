@@ -318,6 +318,7 @@ function totSec(a){ return (a.run_sec||0)+(a.swim_sec||0)+(a.cycle_sec||0)+(a.ro
 function aggregate(weeks){
   const map={};
   weeks.forEach(w=>w.athletes.forEach(a=>{
+    if(a.team==="aero") return; // main challenge is NSE only
     if(!map[a.name]) map[a.name]={name:a.name,run_mi:0,swim_mi:0,cycle_mi:0,row_mi:0,
       run_sec:0,swim_sec:0,cycle_sec:0,row_sec:0,time_sec:0};
     const m=map[a.name];
@@ -333,6 +334,7 @@ function weekRecord(metricFn){
   let best=null;
   realWeeks().forEach(w=>{
     w.athletes.forEach(a=>{
+      if(a.team==="aero") return;
       const v=metricFn(a);
       if(v>0 && (!best||v>best.v)) best={name:a.name,v,week:w.label};
     });
@@ -346,6 +348,7 @@ function bestWeeks(metricFn){
   const out=[];
   realWeeks().forEach(w=>{
     w.athletes.forEach(a=>{
+      if(a.team==="aero") return;
       const v=metricFn(a);
       if(v>0) out.push({name:a.name, val:v, week:w.label});
     });
@@ -356,7 +359,13 @@ function bestWeeks(metricFn){
 // ---- NSE vs AeroAstro helpers ----
 const AERO = (typeof AEROASTRO !== "undefined") ? AEROASTRO : [];
 const COMP_WEEKS = (typeof COMPETITION_WEEKS !== "undefined") ? COMPETITION_WEEKS : [];
-function teamOf(name){ return AERO.includes(name) ? "aero" : "nse"; }
+// team of an athlete: explicit a.team tag wins; else the AEROASTRO name list; else NSE
+function teamOf(a){
+  const name = (typeof a === "string") ? a : a.name;
+  const tag  = (typeof a === "object" && a.team) ? a.team : null;
+  if(tag) return tag;
+  return AERO.includes(name) ? "aero" : "nse";
+}
 
 // competition weeks that actually have data loaded
 function loadedCompWeeks(){
@@ -369,7 +378,7 @@ function teamTotals(weeks, team){
   const z=()=>({mi:0,sec:0});
   const t={run:z(),swim:z(),cycle:z(),row:z(),totalSec:0};
   weeks.forEach(w=>w.athletes.forEach(a=>{
-    if(teamOf(a.name)!==team) return;
+    if(teamOf(a)!==team) return;
     t.run.mi+=a.run_mi||0;   t.run.sec+=a.run_sec||0;
     t.swim.mi+=a.swim_mi||0; t.swim.sec+=a.swim_sec||0;
     t.cycle.mi+=a.cycle_mi||0; t.cycle.sec+=a.cycle_sec||0;
@@ -597,8 +606,9 @@ function render(){
     note.innerHTML = w.example
       ? `Example week · not counted in summer totals`
       : `Single-week view`;
-    const runBoard=[...w.athletes].filter(a=>a.run_mi>0).sort((a,b)=>b.run_mi-a.run_mi);
-    const timeBoard=[...w.athletes].map(a=>({...a,time_sec:totSec(a)})).filter(a=>a.time_sec>0).sort((a,b)=>b.time_sec-a.time_sec);
+    const nseAth=[...w.athletes].filter(a=>a.team!=="aero");
+    const runBoard=nseAth.filter(a=>a.run_mi>0).sort((a,b)=>b.run_mi-a.run_mi);
+    const timeBoard=nseAth.map(a=>({...a,time_sec:totSec(a)})).filter(a=>a.time_sec>0).sort((a,b)=>b.time_sec-a.time_sec);
 
     champs.innerHTML=`
       <div class="section-label">${w.label} — Top Efforts ${w.example?'<span class="pill">example</span>':""}</div>

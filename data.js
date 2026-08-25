@@ -182,6 +182,45 @@ const WEEKS = [
       { name: "Lorenzo Shaikewitz",     team: "aero", run_mi: 0, swim_mi: 0, cycle_mi: 6.9, row_mi: 13.9, run_sec: 0, swim_sec: 0, cycle_sec: 1774, row_sec: 13080 }
     ]
   }
+  ,{
+    label: "Week 7",
+    athletes: [
+      { name: "Abby Feyrer",       run_mi: 43.62, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 24149, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Greta Hibbard",     run_mi: 35.17, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 18565, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Jiyun Han",         run_mi: 25.23, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 14657, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Konstantin Bauer",  run_mi: 16.09, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 10334, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Pavel Shilenko",    run_mi: 13.73, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 7558, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Taylor Hampson",    run_mi: 12.24, swim_mi: 0, cycle_mi: 32.25, row_mi: 0, run_sec: 5812, swim_sec: 0, cycle_sec: 7951, row_sec: 0 },
+      { name: "Leo Murphy",        run_mi: 12.12, swim_mi: 0, cycle_mi: 54.56, row_mi: 0, run_sec: 6513, swim_sec: 0, cycle_sec: 14980, row_sec: 0 },
+      { name: "Lucy Greenup",      run_mi: 11.74, swim_mi: 0, cycle_mi: 0, row_mi: 20.07, run_sec: 5613, swim_sec: 0, cycle_sec: 0, row_sec: 11700 },
+      { name: "Youyeon Choi",      run_mi: 8.39, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 5440, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Derek Lewis",       run_mi: 6.15, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 3059, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Abi k",             run_mi: 5.47, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2693, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Antoine Lucas",     run_mi: 5.03, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2527, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Alessandro Persico",run_mi: 3.23, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2642, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Bryan Foo",         run_mi: 2.11, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1217, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Brandon Aranda",    run_mi: 1.43, swim_mi: 0.37, cycle_mi: 0, row_mi: 0, run_sec: 853, swim_sec: 420, cycle_sec: 0, row_sec: 0 },
+      { name: "Grégoire Biot",     run_mi: 0, swim_mi: 0.68, cycle_mi: 19.14, row_mi: 0, run_sec: 0, swim_sec: 1620, cycle_sec: 6561, row_sec: 0 },
+      { name: "Xavior Wang",       run_mi: 0, swim_mi: 0.25, cycle_mi: 0, row_mi: 0, run_sec: 0, swim_sec: 540, cycle_sec: 0, row_sec: 0 },
+      { name: "Steven Roche",           team: "aero", run_mi: 51, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 31212, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Roger Hou",              team: "aero", run_mi: 37.9, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 17055, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Jon Arrizabalaga",       team: "aero", run_mi: 32.4, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 15714, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Fausto Vega",            team: "aero", run_mi: 18, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 9540, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Grace Mao",              team: "aero", run_mi: 12.3, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 7306, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Carson Sobolewski",      team: "aero", run_mi: 12, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 7344, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Juan Rodolfo Alvarez",   team: "aero", run_mi: 11.3, swim_mi: 0, cycle_mi: 1.8, row_mi: 0, run_sec: 8464, swim_sec: 0, cycle_sec: 810, row_sec: 0 },
+      { name: "Nick Rober",             team: "aero", run_mi: 8.5, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 3850, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Jason Kuo",              team: "aero", run_mi: 7.5, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 4485, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Mary Foxen",             team: "aero", run_mi: 7.4, swim_mi: 1, cycle_mi: 0, row_mi: 0, run_sec: 3826, swim_sec: 2100, cycle_sec: 0, row_sec: 0 },
+      { name: "Chase Dunaway",          team: "aero", run_mi: 4.7, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2942, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Álvaro Martínez Sánchez",team: "aero", run_mi: 4.7, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2594, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Subham Saha",            team: "aero", run_mi: 3.3, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1888, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Carol K",                team: "aero", run_mi: 2.2, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1236, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Viki Mancoridis",        team: "aero", run_mi: 0, swim_mi: 0, cycle_mi: 42.8, row_mi: 0, run_sec: 0, swim_sec: 0, cycle_sec: 12630, row_sec: 0 },
+      { name: "Lorenzo Shaikewitz",     team: "aero", run_mi: 0, swim_mi: 0, cycle_mi: 14.2, row_mi: 0, run_sec: 0, swim_sec: 0, cycle_sec: 3454, row_sec: 0 },
+      { name: "Josef Biberstein",       team: "aero", run_mi: 0, swim_mi: 0.1, cycle_mi: 0, row_mi: 0, run_sec: 0, swim_sec: 1320, cycle_sec: 0, row_sec: 0 }
+    ]
+  }
 ];
 
 /* ============================================================

@@ -241,7 +241,27 @@ const WEEKS = [
       { name: "Brandon Aranda",    run_mi: 0.99, swim_mi: 0.62, cycle_mi: 0, row_mi: 0, run_sec: 586, swim_sec: 600, cycle_sec: 0, row_sec: 0 },
       { name: "Xavior Wang",       run_mi: 0, swim_mi: 0.31, cycle_mi: 0, row_mi: 0, run_sec: 0, swim_sec: 600, cycle_sec: 0, row_sec: 0 },
       { name: "Will Savage",       run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 25.48, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 15360 },
-      { name: "Abi k",             run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 6.21, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 2700 }
+      { name: "Abi k",             run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 6.21, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 2700 },
+      { name: "Roger Hou",              team: "aero", run_mi: 58, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 26216, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Jon Arrizabalaga",       team: "aero", run_mi: 37, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 17686, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Steven Roche",           team: "aero", run_mi: 16.1, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 9193, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Fausto Vega",            team: "aero", run_mi: 14.9, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 8210, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Nathanael Jenkins",      team: "aero", run_mi: 13.6, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 7154, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Mary Foxen",             team: "aero", run_mi: 12, swim_mi: 1, cycle_mi: 0, row_mi: 0, run_sec: 6396, swim_sec: 2100, cycle_sec: 0, row_sec: 0 },
+      { name: "Carson Sobolewski",      team: "aero", run_mi: 11.6, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 6983, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Lorenzo Shaikewitz",     team: "aero", run_mi: 10, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 6560, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Grace Mao",              team: "aero", run_mi: 8.8, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 5201, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Juan Rodolfo Alvarez",   team: "aero", run_mi: 8.1, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 5800, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Viki Mancoridis",        team: "aero", run_mi: 7.1, swim_mi: 2.4, cycle_mi: 41.5, row_mi: 0, run_sec: 3720, swim_sec: 5160, cycle_sec: 10095, row_sec: 0 },
+      { name: "anna w",                 team: "aero", run_mi: 7, swim_mi: 1.1, cycle_mi: 57.2, row_mi: 0, run_sec: 5131, swim_sec: 3300, cycle_sec: 17304, row_sec: 0 },
+      { name: "Jason Kuo",              team: "aero", run_mi: 6.4, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 3725, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Chase Dunaway",          team: "aero", run_mi: 5, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2875, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Josef Biberstein",       team: "aero", run_mi: 5, swim_mi: 0, cycle_mi: 0, row_mi: 7.3, run_sec: 3030, swim_sec: 0, cycle_sec: 0, row_sec: 4320 },
+      { name: "Álvaro Martínez Sánchez",team: "aero", run_mi: 4, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1860, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Nick Rober",             team: "aero", run_mi: 3.8, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1949, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Bria Morse",             team: "aero", run_mi: 3, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1671, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Bjarni Örn Kristinsson", team: "aero", run_mi: 0, swim_mi: 0, cycle_mi: 66.2, row_mi: 0, run_sec: 0, swim_sec: 0, cycle_sec: 15277, row_sec: 0 },
+      { name: "Kazuki Tojo",            team: "aero", run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 16, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 9840 }
     ]
   }
 ];
@@ -257,4 +277,4 @@ const AEROASTRO = [
   // "Firstname Lastname",
 ];
 
-const COMPETITION_WEEKS = ["Week 6", "Week 7", "Week 8"];
+const COMPETITION_WEEKS = ["Week 6", "Week 7", "Week 8", "Week 9"];

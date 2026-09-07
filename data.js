@@ -264,6 +264,32 @@ const WEEKS = [
       { name: "Kazuki Tojo",            team: "aero", run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 16, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 9840 }
     ]
   }
+  ,{
+    label: "Week 9",
+    athletes: [
+      { name: "Konstantin Bauer",  run_mi: 49.96, swim_mi: 0, cycle_mi: 6.46, row_mi: 0, run_sec: 31115, swim_sec: 0, cycle_sec: 2092, row_sec: 0 },
+      { name: "Abby Feyrer",       run_mi: 41.32, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 21612, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Greta Hibbard",     run_mi: 38.03, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 20686, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Taylor Hampson",    run_mi: 20.88, swim_mi: 1.49, cycle_mi: 37.16, row_mi: 0, run_sec: 11088, swim_sec: 3840, cycle_sec: 8646, row_sec: 0 },
+      { name: "Derek Lewis",       run_mi: 15.97, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 7324, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Leo Murphy",        run_mi: 15.66, swim_mi: 0, cycle_mi: 33.06, row_mi: 0, run_sec: 9374, swim_sec: 0, cycle_sec: 10882, row_sec: 0 },
+      { name: "Abi k",             run_mi: 15.66, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 8543, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Jamie Dunsmore",    run_mi: 13.86, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 6645, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Jiyun Han",         run_mi: 12.49, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 7136, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Antoine Lucas",     run_mi: 11.68, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 6166, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Lucy Greenup",      run_mi: 11.5, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 7474, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Olivia Stinson",    run_mi: 9.69, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 4836, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Grace Qiu",         run_mi: 8.14, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 4533, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Youyeon Choi",      run_mi: 7.64, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 4723, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Elyse Lian",        run_mi: 7.52, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 4852, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Alessandro Persico",run_mi: 6.4, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 3626, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Grégoire Biot",     run_mi: 5.34, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2752, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Pavel Shilenko",    run_mi: 3.98, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2291, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Bryan Foo",         run_mi: 3.17, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1918, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Brandon Aranda",    run_mi: 0.99, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 565, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Will Savage",       run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 41.01, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 24180 }
+    ]
+  }
 ];
 
 /* ============================================================

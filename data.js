@@ -287,7 +287,26 @@ const WEEKS = [
       { name: "Pavel Shilenko",    run_mi: 3.98, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2291, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
       { name: "Bryan Foo",         run_mi: 3.17, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1918, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
       { name: "Brandon Aranda",    run_mi: 0.99, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 565, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
-      { name: "Will Savage",       run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 41.01, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 24180 }
+      { name: "Will Savage",       run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 41.01, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 24180 },
+      { name: "Roger Hou",              team: "aero", run_mi: 61.7, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 29369, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Steven Roche",           team: "aero", run_mi: 59.3, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 41154, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "anna w",                 team: "aero", run_mi: 13.9, swim_mi: 3.9, cycle_mi: 51.7, row_mi: 0, run_sec: 10550, swim_sec: 11160, cycle_sec: 15908, row_sec: 0 },
+      { name: "Fausto Vega",            team: "aero", run_mi: 11.7, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 6716, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Mary Foxen",             team: "aero", run_mi: 11, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 5456, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Youngjae Min",           team: "aero", run_mi: 8.1, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 4350, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Grace Mao",              team: "aero", run_mi: 8, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 4608, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Josef Biberstein",       team: "aero", run_mi: 6.7, swim_mi: 0, cycle_mi: 0, row_mi: 6.2, run_sec: 3879, swim_sec: 0, cycle_sec: 0, row_sec: 4560 },
+      { name: "Evrard Constant",        team: "aero", run_mi: 5, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 2370, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Subham Saha",            team: "aero", run_mi: 3.2, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1923, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Bria Morse",             team: "aero", run_mi: 3.1, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1658, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Kylyn Smith",            team: "aero", run_mi: 3.1, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1733, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Carol K",                team: "aero", run_mi: 2.1, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1094, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Daniela Davalos",        team: "aero", run_mi: 2, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1252, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Jason Kuo",              team: "aero", run_mi: 1.9, swim_mi: 0, cycle_mi: 0, row_mi: 0, run_sec: 1089, swim_sec: 0, cycle_sec: 0, row_sec: 0 },
+      { name: "Bjarni Örn Kristinsson", team: "aero", run_mi: 0, swim_mi: 0, cycle_mi: 53.1, row_mi: 0, run_sec: 0, swim_sec: 0, cycle_sec: 11311, row_sec: 0 },
+      { name: "Viki Mancoridis",        team: "aero", run_mi: 0, swim_mi: 0.9, cycle_mi: 0, row_mi: 0, run_sec: 0, swim_sec: 2100, cycle_sec: 0, row_sec: 0 },
+      { name: "Álvaro Martínez Sánchez",team: "aero", run_mi: 0, swim_mi: 0.2, cycle_mi: 0, row_mi: 0, run_sec: 0, swim_sec: 540, cycle_sec: 0, row_sec: 0 },
+      { name: "Kazuki Tojo",            team: "aero", run_mi: 0, swim_mi: 0, cycle_mi: 0, row_mi: 18.3, run_sec: 0, swim_sec: 0, cycle_sec: 0, row_sec: 10200 }
     ]
   }
 ];
@@ -304,3 +323,6 @@ const AEROASTRO = [
 ];
 
 const COMPETITION_WEEKS = ["Week 6", "Week 7", "Week 8", "Week 9"];
+
+// Department sizes, for per-student normalization of the overall result.
+const DEPT_SIZE = { nse: 163, aero: 400 };

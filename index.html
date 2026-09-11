@@ -269,6 +269,18 @@ main{max-width:1080px;margin:0 auto;padding:8px 22px 80px}
   .vs-row .sport{font-size:9px}
   .vs-row .cell small{font-size:9px}
 }
+/* per-student normalization block */
+.vs-norm{border-top:2.5px solid var(--ink);background:rgba(29,106,115,.06)}
+.vs-norm-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;text-align:center;padding:9px 10px}
+.vs-norm-row span:first-child{text-align:left}
+.vs-norm-row span:last-child{text-align:right}
+.vs-norm-head{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a7f66;padding-bottom:2px}
+.vs-norm-row .mid{font-family:'Instrument Serif',serif;font-style:italic;font-size:13px;color:#8a7f66}
+.vs-norm-row span:not(.mid){font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;color:var(--ink)}
+.vs-norm-row span small{font-size:10px;color:#8a7f66;font-weight:400;margin-left:3px}
+.vs-norm-row .per-win-nse{color:var(--sun)!important}
+.vs-norm-row .per-win-aero{color:var(--sea)!important}
+.vs-norm-note{padding:10px 16px 14px;text-align:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:14px;color:#6a6250;line-height:1.5}
 
 </style>
 </head>
@@ -389,7 +401,7 @@ function teamTotals(weeks, team){
 }
 
 // render one NSE-vs-AeroAstro scoreboard for a given set of weeks
-function vsScoreboard(weeks, title){
+function vsScoreboard(weeks, title, isOverall){
   const nse=teamTotals(weeks,"nse");
   const aero=teamTotals(weeks,"aero");
   const sports=[["run","🏃","Running"],["swim","🏊","Swimming"],["cycle","🚴","Cycling"],["row","🚣","Rowing"]];
@@ -407,9 +419,23 @@ function vsScoreboard(weeks, title){
   }).join("");
 
   const nWin = nse.totalSec>aero.totalSec, aWin = aero.totalSec>nse.totalSec;
+
+  // per-student normalization (overall block only)
+  const sz = (typeof DEPT_SIZE!=="undefined") ? DEPT_SIZE : {nse:1,aero:1};
+  const nsePer = nse.totalSec/(sz.nse||1), aeroPer = aero.totalSec/(sz.aero||1);
+  const nPerWin = nsePer>aeroPer, aPerWin = aeroPer>nsePer;
+
   let winnerLine;
   if(nse.totalSec===0 && aero.totalSec===0){
     winnerLine=`<div class="vs-winner">No data yet${title?" for "+title:""}</div>`;
+  } else if(isOverall){
+    // winner decided on PER-STUDENT time
+    const leadTeam = nPerWin?"⚛️ NSE":aPerWin?"🚀 AeroAstro":"Tied";
+    const ratio = aeroPer>0 ? (nsePer/aeroPer) : 0;
+    winnerLine = `<div class="vs-winner">🏆 <span class="lead-team">${leadTeam}</span> ${
+      leadTeam==="Tied" ? "— dead heat per student" :
+      `win${leadTeam.includes("NSE")?"s":"s"} on effort per student`
+    }</div>`;
   } else {
     const leadTeam = nWin?"⚛️ NSE":aWin?"🚀 AeroAstro":"Tied";
     const diff=Math.abs(nse.totalSec-aero.totalSec);
@@ -421,6 +447,20 @@ function vsScoreboard(weeks, title){
 
   const nseAllMi=nse.run.mi+nse.swim.mi+nse.cycle.mi+nse.row.mi;
   const aeroAllMi=aero.run.mi+aero.swim.mi+aero.cycle.mi+aero.row.mi;
+
+  // normalization stat block (overall only)
+  const normBlock = isOverall ? `
+      <div class="vs-norm">
+        <div class="vs-norm-row vs-norm-head">
+          <span>${sz.nse} students</span><span class="mid">per-student effort</span><span>${sz.aero} students</span>
+        </div>
+        <div class="vs-norm-row">
+          <span class="${nPerWin?'per-win-nse':''}">${fmtT(nsePer)}<small>/student</small></span>
+          <span class="mid">total time ÷ dept size</span>
+          <span class="${aPerWin?'per-win-aero':''}">${fmtT(aeroPer)}<small>/student</small></span>
+        </div>
+        <div class="vs-norm-note">Raw total favours AeroAstro (${fmtT(aero.totalSec)} vs ${fmtT(nse.totalSec)}); normalized by department size, NSE comes out ahead ${aeroPer>0?"("+(nsePer/aeroPer).toFixed(2)+"× per student)":""}.</div>
+      </div>` : "";
 
   return `
     ${title?`<div class="section-label">${title}</div>`:""}
@@ -442,6 +482,7 @@ function vsScoreboard(weeks, title){
         <span class="cell ${aWin?'win':''}">${fmtMi(aeroAllMi)}<small>mi all</small></span>
         <span class="cell ${aWin?'win':''}">${fmtT(aero.totalSec)}<small>total</small></span>
       </div>
+      ${normBlock}
     </div>`;
 }
 
@@ -598,8 +639,8 @@ function render(){
       return;
     }
     // overall across all loaded competition weeks, then each week
-    champs.innerHTML = vsScoreboard(cw, "Overall — "+cw.map(w=>w.label).join(" + "));
-    boards.innerHTML = cw.map(w=>vsScoreboard([w], w.label)).join("");
+    champs.innerHTML = vsScoreboard(cw, "Overall — "+cw.map(w=>w.label).join(" + "), true);
+    boards.innerHTML = cw.map(w=>vsScoreboard([w], w.label, false)).join("");
   } else {
     // single week view
     const w=WEEKS[+pick];

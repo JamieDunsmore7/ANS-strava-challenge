@@ -269,18 +269,50 @@ main{max-width:1080px;margin:0 auto;padding:8px 22px 80px}
   .vs-row .sport{font-size:9px}
   .vs-row .cell small{font-size:9px}
 }
-/* per-student normalization block */
+/* prominent overall title */
+.vs-overall-title{
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+  font-size:clamp(24px,5vw,38px);letter-spacing:-.02em;color:var(--ink);
+  margin:32px 0 6px;text-align:center;
+}
+/* bigger winner banner for the overall block */
+.vs-winner-big{
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+  font-size:clamp(20px,4vw,30px);padding:18px 16px;
+  background:rgba(233,161,59,.22);
+}
+.vs-winner-big .lead-team{color:var(--sea)}
+/* per-student normalization block — the deciding result */
 .vs-norm{border-top:2.5px solid var(--ink);background:rgba(29,106,115,.06)}
-.vs-norm-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;text-align:center;padding:9px 10px}
-.vs-norm-row span:first-child{text-align:left}
-.vs-norm-row span:last-child{text-align:right}
-.vs-norm-head{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a7f66;padding-bottom:2px}
-.vs-norm-row .mid{font-family:'Instrument Serif',serif;font-style:italic;font-size:13px;color:#8a7f66}
-.vs-norm-row span:not(.mid){font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;color:var(--ink)}
-.vs-norm-row span small{font-size:10px;color:#8a7f66;font-weight:400;margin-left:3px}
-.vs-norm-row .per-win-nse{color:var(--sun)!important}
-.vs-norm-row .per-win-aero{color:var(--sea)!important}
-.vs-norm-note{padding:10px 16px 14px;text-align:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:14px;color:#6a6250;line-height:1.5}
+.vs-norm-counts{
+  display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;
+  padding:12px 16px 2px;
+}
+.vs-norm-counts span:first-child{text-align:left}
+.vs-norm-counts span:last-child{text-align:right}
+.vs-norm-counts span{
+  font-family:'Spline Sans Mono',monospace;font-size:12px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:#8a7f66;
+}
+.vs-norm-big{
+  display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;
+  padding:2px 16px 18px;
+}
+.vs-norm-big span:first-child{text-align:left}
+.vs-norm-big span:last-child{text-align:right}
+.vs-norm-big span:not(.mid){
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+  font-size:clamp(30px,7vw,52px);line-height:1;color:var(--ink);letter-spacing:-.02em;
+}
+.vs-norm-big span small{
+  display:block;font-family:'Spline Sans Mono',monospace;font-size:11px;font-weight:400;
+  color:#8a7f66;letter-spacing:.04em;margin-top:5px;text-transform:uppercase;
+}
+.vs-norm-big .mid{
+  font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;color:#7a6f58;text-align:center;
+}
+.vs-norm-big .per-win-nse{color:var(--sun)!important}
+.vs-norm-big .per-win-aero{color:var(--sea)!important}
 
 </style>
 </head>
@@ -431,11 +463,9 @@ function vsScoreboard(weeks, title, isOverall){
   } else if(isOverall){
     // winner decided on PER-STUDENT time
     const leadTeam = nPerWin?"⚛️ NSE":aPerWin?"🚀 AeroAstro":"Tied";
-    const ratio = aeroPer>0 ? (nsePer/aeroPer) : 0;
-    winnerLine = `<div class="vs-winner">🏆 <span class="lead-team">${leadTeam}</span> ${
-      leadTeam==="Tied" ? "— dead heat per student" :
-      `win${leadTeam.includes("NSE")?"s":"s"} on effort per student`
-    }</div>`;
+    winnerLine = `<div class="vs-winner vs-winner-big">🏆 <span class="lead-team">${
+      leadTeam==="Tied" ? "Dead heat" : leadTeam+" wins"
+    }</span></div>`;
   } else {
     const leadTeam = nWin?"⚛️ NSE":aWin?"🚀 AeroAstro":"Tied";
     const diff=Math.abs(nse.totalSec-aero.totalSec);
@@ -448,22 +478,25 @@ function vsScoreboard(weeks, title, isOverall){
   const nseAllMi=nse.run.mi+nse.swim.mi+nse.cycle.mi+nse.row.mi;
   const aeroAllMi=aero.run.mi+aero.swim.mi+aero.cycle.mi+aero.row.mi;
 
-  // normalization stat block (overall only)
+  // normalization stat block (overall only) — the deciding result
   const normBlock = isOverall ? `
       <div class="vs-norm">
-        <div class="vs-norm-row vs-norm-head">
-          <span>${sz.nse} students</span><span class="mid">per-student effort</span><span>${sz.aero} students</span>
+        <div class="vs-norm-counts">
+          <span>${sz.nse} students</span>
+          <span></span>
+          <span>${sz.aero} students</span>
         </div>
-        <div class="vs-norm-row">
-          <span class="${nPerWin?'per-win-nse':''}">${fmtT(nsePer)}<small>/student</small></span>
-          <span class="mid">total time ÷ dept size</span>
-          <span class="${aPerWin?'per-win-aero':''}">${fmtT(aeroPer)}<small>/student</small></span>
+        <div class="vs-norm-big">
+          <span class="${nPerWin?'per-win-nse':''}">${fmtT(nsePer)}<small>per student</small></span>
+          <span class="mid">🏃 hrs / student</span>
+          <span class="${aPerWin?'per-win-aero':''}">${fmtT(aeroPer)}<small>per student</small></span>
         </div>
-        <div class="vs-norm-note">Raw total favours AeroAstro (${fmtT(aero.totalSec)} vs ${fmtT(nse.totalSec)}); normalized by department size, NSE comes out ahead ${aeroPer>0?"("+(nsePer/aeroPer).toFixed(2)+"× per student)":""}.</div>
       </div>` : "";
 
   return `
-    ${title?`<div class="section-label">${title}</div>`:""}
+    ${title?(isOverall
+       ? `<div class="vs-overall-title">${title}</div>`
+       : `<div class="section-label">${title}</div>`):""}
     <div class="vs-scoreboard">
       <div class="vs-head">
         <span class="vs-team nse"><span class="emoji">⚛️</span> NSE</span>
@@ -639,7 +672,7 @@ function render(){
       return;
     }
     // overall across all loaded competition weeks, then each week
-    champs.innerHTML = vsScoreboard(cw, "Overall — "+cw.map(w=>w.label).join(" + "), true);
+    champs.innerHTML = vsScoreboard(cw, "Summer Total", true);
     boards.innerHTML = cw.map(w=>vsScoreboard([w], w.label, false)).join("");
   } else {
     // single week view

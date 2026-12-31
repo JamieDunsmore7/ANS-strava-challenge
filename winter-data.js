@@ -68,14 +68,14 @@ const SPORT_ORDER = ["swim","nordic","run_out","row_out","cycle_out","ball","ind
    Four weeks of IAP. Set live:true and fill athletes when the
    week's data is ready.
 
-   The "Sample week" below is REAL club data from 22–28 Dec 2026
+   The "Example week" below is REAL club data from 22–28 Dec 2026
    (before the challenge starts), left live:false so people can
    see the leaderboard in action. It is NOT counted. Delete it
    once the challenge is underway.
 ----------------------------------------------------------- */
 const WEEKS = [
   {
-    label: "Sample week",
+    label: "Example week",
     dates: "22–28 Dec (preview)",
     live: false,          // ← EXAMPLE / PREVIEW. Real club data, not counted.
     athletes: [

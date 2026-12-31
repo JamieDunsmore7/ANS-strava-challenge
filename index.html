@@ -154,7 +154,7 @@ main{max-width:1120px;margin:0 auto;padding:8px 22px 80px;position:relative;z-in
 .col-title .tag{font-family:'Spline Sans Mono',monospace;font-weight:500;font-size:11px;color:#7a89a0;letter-spacing:.04em}
 
 /* ---- board ---- */
-.board{border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:var(--snow)}
+.board{border:2.5px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);background:var(--snow)}
 .board-head{
   display:grid;grid-template-columns:40px 1fr auto;gap:10px;padding:11px 16px;
   background:var(--ink);color:var(--paper);font-family:'Bricolage Grotesque',sans-serif;
@@ -166,7 +166,9 @@ main{max-width:1120px;margin:0 auto;padding:8px 22px 80px;position:relative;z-in
   padding:12px 16px;border-top:1.5px solid var(--line);transition:background .15s;position:relative;cursor:default;
 }
 .row:nth-child(even){background:rgba(11,27,51,.03)}
+.board .row:last-child{border-bottom-left-radius:14px;border-bottom-right-radius:14px}
 .row:hover{background:rgba(90,169,230,.16)}
+.row:hover,.row.open{z-index:31}
 .row .rank{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:17px;color:#95a6bd}
 .row.top1 .rank{color:var(--gold)}
 .row.top2 .rank{color:#9aa7b4}
@@ -192,6 +194,7 @@ main{max-width:1120px;margin:0 auto;padding:8px 22px 80px;position:relative;z-in
   background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 14px;
   box-shadow:0 10px 30px rgba(11,27,51,.4);font-family:'Spline Sans Mono',monospace;
 }
+.row.up .breakdown{top:auto;bottom:calc(100% - 6px)}
 .row:hover .breakdown,.row.open .breakdown{display:block}
 .breakdown .bd-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:3px 0;font-size:12.5px}
 .breakdown .bd-row .s{color:#bcd4ee}
@@ -278,7 +281,7 @@ body.summer-mode #snow{display:none}
    ============================================================ */
 
 // ---------- helpers ----------
-function fmtPts(p){ return (Math.round(p*10)/10).toLocaleString(undefined,{maximumFractionDigits:1}); }
+function fmtPts(p){ return Math.round(p).toLocaleString(undefined,{maximumFractionDigits:0}); }
 function fmtMin(m){
   m=Math.round(m);
   if(m<60) return m+"m";
@@ -371,7 +374,8 @@ function boardRows(list){
   if(!list.length) return `<div class="empty"><span class="big">❄️</span>No points yet</div>`;
   return list.map((a,i)=>{
     const cls=i===0?"top1":i===1?"top2":i===2?"top3":"";
-    return `<div class="row ${cls}" onclick="this.classList.toggle('open')">
+    const up=i>=list.length-2?" up":"";
+    return `<div class="row ${cls}${up}" onclick="this.classList.toggle('open')">
       <span class="rank">${i+1}</span>
       <span class="nm">${a.name}<span class="dots">●●●</span></span>
       <span class="r-val">${fmtPts(a.total)}<small>pts</small></span>
@@ -385,7 +389,8 @@ function boardRowsWk(list){
   if(!list.length) return `<div class="empty"><span class="big">❄️</span>No points yet</div>`;
   return list.map((a,i)=>{
     const cls=i===0?"top1":i===1?"top2":i===2?"top3":"";
-    return `<div class="row rec ${cls}" onclick="this.classList.toggle('open')">
+    const up=i>=list.length-2?" up":"";
+    return `<div class="row rec ${cls}${up}" onclick="this.classList.toggle('open')">
       <span class="rank">${i+1}</span>
       <span class="nm">${a.name}<span class="dots">●●●</span></span>
       <span class="wk">${a.week}</span>

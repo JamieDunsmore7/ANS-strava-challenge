@@ -177,6 +177,14 @@ main{max-width:1120px;margin:0 auto;padding:8px 22px 80px;position:relative;z-in
 .row .r-val small{font-size:10.5px;color:#8696ad;font-weight:400;margin-left:3px;font-family:'Spline Sans Mono',monospace}
 .row.top1 .r-val{color:var(--berry)}
 .row.me{outline:2px solid var(--amber);outline-offset:-2px}
+/* biggest-week view: 4-col with a week badge */
+.board-head.rec,.row.rec{grid-template-columns:40px 1fr auto auto;gap:12px}
+.row.rec .wk{
+  font-family:'Spline Sans Mono',monospace;font-size:11.5px;font-weight:500;
+  color:var(--frost);background:rgba(90,169,230,.14);
+  padding:3px 10px;border-radius:100px;white-space:nowrap;justify-self:end;
+}
+.board-head.rec .wk-h{text-align:right}
 
 /* ---- hover breakdown ---- */
 .breakdown{
@@ -234,15 +242,14 @@ body.summer-mode #snow{display:none}
     <div class="points-key" id="pointsKey">
       <div class="pk-head" onclick="document.getElementById('pointsKey').classList.toggle('closed')">
         <h2>❄️ How points work</h2>
-        <span class="hint">different sports, different points</span>
         <span class="chev">▾</span>
       </div>
       <div class="pk-body">
         <div class="pk-formula">points = <b>minutes</b> of activity × the sport's <b>weight</b></div>
         <div class="pk-grid" id="pkGrid"></div>
         <div class="pk-note">
-          Only <b>device-recorded</b> activities count — record on the Strava app or your watch.<br>
-          Everything indoor (treadmill, erg, weights, gym) scores the same, however you log it.
+          <b>Manually entered activities don't count.</b> Record every session on the Strava app or a watch — even if it's just to time a gym workout.<br>
+          Everything indoor (treadmill, erg, weights, gym) scores <b>0.6</b>, however you log it.
         </div>
       </div>
     </div>
@@ -260,7 +267,6 @@ body.summer-mode #snow{display:none}
 
 <!-- ============ SUMMER (archive) ============ -->
 <div id="summerWrap">
-  <div class="summer-note">📼 Summer 2026 archive — the original challenge, preserved.</div>
   <iframe id="summerFrame" title="Summer Strava Challenge"></iframe>
 </div>
 
@@ -306,6 +312,19 @@ function weekScores(w){
     const s=scoreActs(a.acts);
     return {name:a.name, total:s.total, parts:s.parts};
   }).filter(a=>a.total>0);
+  out.sort((x,y)=>y.total-x.total);
+  return out;
+}
+
+// biggest single-week performances across live weeks -> [{name, total, parts, week}] sorted desc
+function biggestWeeks(weeks){
+  const out=[];
+  weeks.forEach(w=>{
+    (w.athletes||[]).forEach(a=>{
+      const s=scoreActs(a.acts);
+      if(s.total>0) out.push({name:a.name,total:s.total,parts:s.parts,week:w.label});
+    });
+  });
   out.sort((x,y)=>y.total-x.total);
   return out;
 }
@@ -361,6 +380,21 @@ function boardRows(list){
   }).join("");
 }
 
+// board rows WITH a week badge (for biggest-single-week view)
+function boardRowsWk(list){
+  if(!list.length) return `<div class="empty"><span class="big">❄️</span>No points yet</div>`;
+  return list.map((a,i)=>{
+    const cls=i===0?"top1":i===1?"top2":i===2?"top3":"";
+    return `<div class="row rec ${cls}" onclick="this.classList.toggle('open')">
+      <span class="rank">${i+1}</span>
+      <span class="nm">${a.name}<span class="dots">●●●</span></span>
+      <span class="wk">${a.week}</span>
+      <span class="r-val">${fmtPts(a.total)}<small>pts</small></span>
+      ${breakdownHtml(a.parts)}
+    </div>`;
+  }).join("");
+}
+
 function pointsKey(){
   const grid=document.getElementById("pkGrid");
   grid.innerHTML=SPORT_ORDER.map(s=>{
@@ -404,6 +438,7 @@ function render(){
       ? `Cumulative points across ${weeks.length} week${weeks.length>1?"s":""} of the challenge`
       : `The challenge begins Monday 4 January`;
     const cum=cumulativeScores(weeks);
+    const big=biggestWeeks(weeks);
     const leader=cum[0];
 
     content.innerHTML=`
@@ -421,13 +456,10 @@ function render(){
           </div>
         </div>
         <div>
-          <div class="col-title"><span class="ic">📊</span>How it's built <span class="tag">hover a name</span></div>
+          <div class="col-title"><span class="ic">🔥</span>Biggest single week <span class="tag">best efforts</span></div>
           <div class="board">
-            <div class="empty" style="padding:24px 20px;line-height:1.7;text-align:left">
-              <b>Hover over anyone</b> (or tap on mobile) in the standings to see exactly how their points were earned — every sport, the minutes, the weight, and the points each gave.
-              <br><br>
-              <span style="font-size:13.5px">The overall winner is whoever has the most points when the challenge ends on 31 January.</span>
-            </div>
+            <div class="board-head rec"><span>#</span><span>Athlete</span><span class="wk-h">Week</span><span class="r-val">Points</span></div>
+            ${anyLive?boardRowsWk(big):`<div class="empty"><span class="big">🔥</span>The standout weeks of the<br>challenge will show up here.</div>`}
           </div>
         </div>
       </div>`;

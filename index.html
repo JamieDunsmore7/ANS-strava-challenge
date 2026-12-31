@@ -371,12 +371,17 @@ function breakdownHtml(parts){
   </div>`;
 }
 
+function rowTap(row){
+  const wasOpen=row.classList.contains('open');
+  document.querySelectorAll('.row.open').forEach(r=>r.classList.remove('open'));
+  if(!wasOpen) row.classList.add('open');
+}
 function boardRows(list){
   if(!list.length) return `<div class="empty"><span class="big">❄️</span>No points yet</div>`;
   return list.map((a,i)=>{
     const cls=i===0?"top1":i===1?"top2":i===2?"top3":"";
     const up=i>=list.length-2?" up":"";
-    return `<div class="row ${cls}${up}" onclick="this.classList.toggle('open')">
+    return `<div class="row ${cls}${up}" onclick="rowTap(this)">
       <span class="rank">${i+1}</span>
       <span class="nm">${a.name}<span class="dots">●●●</span></span>
       <span class="r-val">${fmtPts(a.total)}<small>pts</small></span>
@@ -391,7 +396,7 @@ function boardRowsWk(list){
   return list.map((a,i)=>{
     const cls=i===0?"top1":i===1?"top2":i===2?"top3":"";
     const up=i>=list.length-2?" up":"";
-    return `<div class="row rec ${cls}${up}" onclick="this.classList.toggle('open')">
+    return `<div class="row rec ${cls}${up}" onclick="rowTap(this)">
       <span class="rank">${i+1}</span>
       <span class="nm">${a.name}<span class="dots">●●●</span></span>
       <span class="wk">${a.week}</span>

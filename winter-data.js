@@ -66,21 +66,36 @@ const SPORT_ORDER = ["swim","nordic","run_out","row_out","cycle_out","ball","ind
 
 /* ---- WEEKS -------------------------------------------------
    Four weeks of IAP. Set live:true and fill athletes when the
-   week's data is ready. Example data left in Week 1 (live:false)
-   so you can see how the page looks — delete / replace it.
+   week's data is ready.
+
+   The "Sample week" below is REAL club data from 22–28 Dec 2026
+   (before the challenge starts), left live:false so people can
+   see the leaderboard in action. It is NOT counted. Delete it
+   once the challenge is underway.
 ----------------------------------------------------------- */
 const WEEKS = [
   {
+    label: "Sample week",
+    dates: "22–28 Dec (preview)",
+    live: false,          // ← EXAMPLE / PREVIEW. Real club data, not counted.
+    athletes: [
+      { name:"Antoine Lucas",    acts:[ {sport:"run_out",min:54}, {sport:"run_out",min:51}, {sport:"run_out",min:59} ] },
+      { name:"Jiyun Han",        acts:[ {sport:"run_out",min:66}, {sport:"run_out",min:51}, {sport:"run_out",min:44} ] },
+      { name:"Grégoire Biot",    acts:[ {sport:"run_out",min:46}, {sport:"hike",min:126}, {sport:"hike",min:103}, {sport:"run_out",min:42} ] },
+      { name:"Abby Feyrer",      acts:[ {sport:"hike",min:51}, {sport:"indoor",min:92}, {sport:"run_out",min:39} ] },
+      { name:"Greta Hibbard",    acts:[ {sport:"run_out",min:52}, {sport:"run_out",min:38} ] },
+      { name:"Taylor Hampson",   acts:[ {sport:"run_out",min:38}, {sport:"run_out",min:39} ] },
+      { name:"Joey Demiane",     acts:[ {sport:"run_out",min:14}, {sport:"run_out",min:25} ] },
+      { name:"Konstantin Bauer", acts:[ {sport:"run_out",min:37} ] },
+      { name:"Leo Murphy",       acts:[ {sport:"run_out",min:32} ] },
+      { name:"Jamie Dunsmore",   acts:[ {sport:"alpine",min:178} ] },
+    ]
+  },
+  {
     label: "Week 1",
     dates: "4–10 Jan",
-    live: false,          // ← EXAMPLE DATA. Set true & replace to go live.
-    athletes: [
-      { name:"Example Runner", acts:[ {sport:"run_out",min:180}, {sport:"indoor",min:60} ] },
-      { name:"Example Swimmer", acts:[ {sport:"swim",min:90}, {sport:"run_out",min:40} ] },
-      { name:"Example Rower",  acts:[ {sport:"row_out",min:120}, {sport:"indoor",min:45} ] },
-      { name:"Example Cyclist", acts:[ {sport:"cycle_out",min:200} ] },
-      { name:"Example Skier",  acts:[ {sport:"nordic",min:75}, {sport:"alpine",min:180} ] },
-    ]
+    live: false,
+    athletes: []
   },
   {
     label: "Week 2",
